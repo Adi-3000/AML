@@ -1,0 +1,24 @@
+import numpy as np 
+from hmmlearn import hmm 
+# Observed sequence 
+# 0 = Happy, 1 = Neutral, 2 = Sad 
+observations = np.array([[0], [0], [1], [2], [2]]) 
+# Create Categorical HMM (NOT MultinomialHMM) 
+model = hmm.CategoricalHMM(n_components=2, random_state=42) 
+# Define model parameters manually 
+model.startprob_ = np.array([0.6, 0.4])   
+model.transmat_ = np.array([ 
+[0.7, 0.3],   
+# Sunny → Sunny / Rainy 
+[0.4, 0.6]    
+]) 
+# Rainy → Sunny / Rainy 
+model.emissionprob_ = np.array([ 
+# Initial state probabilities 
+[0.6, 0.3, 0.1],  # Sunny emits Happy, Neutral, Sad 
+[0.1, 0.3, 0.6]   
+# Rainy emits Happy, Neutral, Sad 
+]) 
+# Predict hidden states 
+hidden_states = model.predict(observations) 
+print("Predicted hidden states:", hidden_states)
